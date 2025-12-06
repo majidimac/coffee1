@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کافه حساب - مدیریت مالی کافه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col md:flex-row bg-[#F5F5F4] text-right font-sans">
+    <!-- Sidebar Desktop -->
+    <aside id="sidebar" class="hidden md:flex flex-col w-64 bg-[#fbfbfb] border-l border-gray-200 p-6 fixed h-full right-0 top-0 z-10">
+        <div class="flex items-center gap-3 mb-10 px-2">
+            <div class="w-10 h-10 bg-coffee-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                <i class="fas fa-coffee"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl text-coffee-900">کافه حساب</h1>
+                <p class="text-xs text-gray-400">مدیریت هوشمند کافه</p>
+            </div>
+        </div>
+
+        <nav class="space-y-2 flex-1">
+            <button onclick="showView('dashboard')" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all bg-coffee-600 text-white shadow-lg shadow-coffee-200">
+                <i class="fas fa-chart-line w-5"></i>
+                <span class="font-medium">داشبورد و تحلیل</span>
+            </button>
+            <button onclick="showView('sales')" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                <i class="fas fa-chart-bar w-5"></i>
+                <span class="font-medium">فروش روزانه</span>
+            </button>
+            <button onclick="showView('products')" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                <i class="fas fa-coffee w-5"></i>
+                <span class="font-medium">منو و قیمت‌گذاری</span>
+            </button>
+            <button onclick="showView('materials')" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                <i class="fas fa-shopping-bag w-5"></i>
+                <span class="font-medium">مواد اولیه</span>
+            </button>
+            <button onclick="showView('costs')" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                <i class="fas fa-dollar-sign w-5"></i>
+                <span class="font-medium">هزینه‌های ثابت</span>
+            </button>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-gray-100">
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <p class="text-xs text-gray-400 mb-2">نسخه 1.0.0</p>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                    قدرت گرفته از <span class="text-coffee-600 font-bold">هوش مصنوعی</span>
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="md:hidden bg-white p-4 flex justify-between items-center shadow-sm sticky top-0 z-20">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-coffee-600 rounded-lg flex items-center justify-center text-white">
+                <i class="fas fa-coffee"></i>
+            </div>
+            <span class="font-bold text-coffee-800">کافه حساب</span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="p-2 text-gray-600">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="md:hidden fixed inset-0 z-30 bg-black/20 backdrop-blur-sm hidden">
+        <div class="bg-white w-3/4 h-full p-6 shadow-2xl">
+            <h2 class="text-xl font-bold mb-6 text-coffee-800">منو</h2>
+            <nav class="space-y-2">
+                <button onclick="showView('dashboard'); toggleMobileMenu();" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="font-medium">داشبورد</span>
+                </button>
+                <button onclick="showView('sales'); toggleMobileMenu();" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span class="font-medium">فروش</span>
+                </button>
+                <button onclick="showView('products'); toggleMobileMenu();" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                    <i class="fas fa-coffee w-5"></i>
+                    <span class="font-medium">محصولات</span>
+                </button>
+                <button onclick="showView('materials'); toggleMobileMenu();" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                    <i class="fas fa-shopping-bag w-5"></i>
+                    <span class="font-medium">مواد اولیه</span>
+                </button>
+                <button onclick="showView('costs'); toggleMobileMenu();" class="nav-item flex items-center gap-3 w-full p-3 rounded-xl transition-all text-gray-500 hover:bg-white hover:text-coffee-700">
+                    <i class="fas fa-dollar-sign w-5"></i>
+                    <span class="font-medium">هزینه‌ها</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 md:mr-64 p-4 md:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+        <header class="mb-8 hidden md:block">
+            <h2 id="viewTitle" class="text-2xl font-bold text-gray-800">داشبورد مدیریتی</h2>
+            <p id="viewDescription" class="text-gray-400 text-sm mt-1">نمای کلی وضعیت مالی کافه شما</p>
+        </header>
+
+        <div id="content" class="animate-fade-in">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
